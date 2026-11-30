@@ -120,7 +120,7 @@
     "mime": "3.0.0",
     "morgan": "1.11.0",
     "prettier": "^3.10.1",
-    "projen": "^0.105.7",
+    "projen": "^0.105.15",
     "supertest": "^7.3.2",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
