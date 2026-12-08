@@ -107,7 +107,7 @@
     "eslint-plugin-prettier": "^5.5.7",
     "express": "5.2.0",
     "express-async-handler": "1.2.0",
-    "glob": "^7.2.3",
+    "glob": "^14.0.6",
     "husky": "^9.1.7",
     "js-yaml": "4.3.1",
     "jsii": "~5.8",
