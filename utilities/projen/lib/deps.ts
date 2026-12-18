@@ -36,12 +36,12 @@ export const configureDependencies = (project: CdklabsTypeScriptProject) => {
         '@types/express@5.0.0',
         '@types/mime@3.0.0',
         '@types/morgan@1.9.9',
-        'adm-zip@0.6.0',
+        'adm-zip@0.6.1',
         'express@5.2.0',
         'express-async-handler@1.2.0',
-        'js-yaml@4.3.1',
+        'js-yaml@4.3.2',
         'mime@3.0.0',
-        'morgan@1.11.0'
+        'morgan@1.12.1'
     ];
 
     const ideAndTestDeps = [
@@ -56,7 +56,7 @@ export const configureDependencies = (project: CdklabsTypeScriptProject) => {
         'cdklabs-projen-project-types',
         'cloudform-types',
         'esbuild',
-        'glob',
+        'glob@^14.0.6',
         'husky',
         'lint-staged',
         'supertest',

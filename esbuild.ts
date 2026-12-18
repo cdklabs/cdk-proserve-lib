@@ -4,7 +4,7 @@
 import { mkdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { build, BuildOptions } from 'esbuild';
-import glob from 'glob';
+import { glob } from 'glob';
 
 /**
  * Defaults
@@ -23,35 +23,15 @@ const buildDefaults: Partial<BuildOptions> = {
  * Finds all the handler functions that need to be built automatically via glob path search
  * @returns Paths to all the handler functions that need to be built
  */
-function findHandlers(): Promise<string[]> {
-    const handlers = [
+async function findHandlers(): Promise<string[]> {
+    const patterns = [
         '**/handler/index.ts',
         '**/handler/on-event/index.ts',
         '**/handler/is-complete/index.ts'
-    ].map(
-        (path) =>
-            new Promise<string[]>((resolve, reject) => {
-                glob(path, { cwd: 'src' }, (err, files) => {
-                    if (err) {
-                        reject(err);
-                    } else {
-                        resolve(files);
-                    }
-                });
-            })
-    );
+    ];
+    const files = await glob(patterns, { cwd: 'src', posix: true });
 
-    return new Promise((resolve, reject) =>
-        Promise.all(handlers)
-            .then((paths) => {
-                resolve(
-                    paths
-                        .flatMap((path) => path)
-                        .map((path) => join('src', path))
-                );
-            })
-            .catch((r) => reject(r))
-    );
+    return files.sort().map((path) => join('src', path));
 }
 
 /**
